@@ -1,0 +1,9 @@
+version: "3.8"
+
+services:
+  notifier:
+    build: .
+    container_name: discord-trading-session-notifier
+    env_file:
+      - .env
+    restart: unless-stopped
