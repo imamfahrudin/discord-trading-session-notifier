@@ -1,87 +1,101 @@
-# Discord Trading Session Notifier
+## Discord Trading Session Notifier
 
-This project is a simple Python script that sends notifications to Discord channels about the start of trading sessions in different timezones.
+![license](https://img.shields.io/github/license/imamfahrudin/discord-trading-session-notifier)
+![last commit](https://img.shields.io/github/last-commit/imamfahrudin/discord-trading-session-notifier)
+![stars](https://img.shields.io/github/stars/imamfahrudin/discord-trading-session-notifier?style=social)
+![python](https://img.shields.io/badge/python-3.9%2B-blue)
+
+A small, lightweight Python notifier that posts messages to Discord via webhooks when trading sessions start across different timezones. Designed to be simple to configure and run (locally or in Docker).
+
+Author: Mukhammad Imam Fahrudin
 
 ## Features
 
-*   Sends notifications to multiple Discord servers via webhooks.
-*   Supports multiple trading sessions with configurable timezones and colors.
-*   Automatically syncs session times based on DST.
-*   Loads server configurations from a `.env` file.
+- Send notifications to multiple Discord servers via webhooks
+- Support multiple trading sessions with configurable timezones and colors
+- Automatically sync session times (handles DST)
+- Load server configurations from a `.env` file
 
 ## Requirements
 
-*   Python 3.9+
-*   The following Python packages:
-    *   `requests`
-    *   `apscheduler`
-    *   `python-dotenv`
-    *   `pytz`
+- Python 3.9+
+- See `requirements.txt` for the required Python packages (requests, apscheduler, python-dotenv, pytz)
 
-## Installation
+## Quickstart
 
-1.  Clone the repository:
+1. Clone the repository:
 
-    ```bash
-    git clone https://github.com/imamfahrudin/discord-trading-session-notifier.git
-    cd discord-trading-session-notifier
-    ```
+```powershell
+git clone https://github.com/imamfahrudin/discord-trading-session-notifier.git
+cd discord-trading-session-notifier
+```
 
-2.  Install the dependencies:
+2. Install dependencies:
 
-    ```bash
-    pip install -r requirements.txt
-    ```
+```powershell
+pip install -r requirements.txt
+```
 
-3.  Configure the `.env` file:
+3. Create and configure `.env` (see Configuration below), then run:
 
-    *   Create a `.env` file in the project root.
-    *   Add your server configurations in the following format:
-
-        ```
-        SERVER_1=webhook_url|name|icon_url|role_id
-        SERVER_2=webhook_url|name|icon_url|role_id
-        ...
-        ```
-
-        *   `webhook_url`: The Discord webhook URL for the server.
-        *   `name`: The name of the bot (optional, defaults to "Trading Bot").
-        *   `icon_url`: The URL of the bot's icon (optional, defaults to a default icon).
-        *   `role_id`: The ID of the role to mention when a session starts (optional).
-
-## Usage
-
-1.  Run the script:
-
-    ```bash
-    python main.py
-    ```
+```powershell
+python main.py
+```
 
 ## Docker
 
-This project includes a `Dockerfile` and `docker-compose.yml` for easy deployment with Docker.
+Build and run with Docker Compose:
 
-1.  Build and run the Docker container:
-
-    ```bash
-    docker compose up --build -d
-    ```
-
-    This command will build the image (if changes are detected or if it's the first run) and start the container in detached mode.
+```powershell
+docker compose up --build -d
+```
 
 ## Configuration
 
-The following environment variables can be configured in the `.env` file:
+Create a `.env` file in the project root and add server lines in this format:
 
-*   `SERVER_N`: Server configurations (see above).
+```
+SERVER_1=webhook_url|name|icon_url|role_id
+SERVER_2=webhook_url|name|icon_url|role_id
+```
 
-## Session Configuration
+- `webhook_url`: The Discord webhook URL for the server
+- `name`: Optional bot name (defaults to "Trading Bot")
+- `icon_url`: Optional bot avatar URL
+- `role_id`: Optional role ID to mention when a session starts
 
-The trading sessions are defined in the `SESSIONS` dictionary in [`main.py`](main.py). You can modify these to suit your needs. It is also possible to load the sessions from a `sessions.json` file. See [`main.py`](main.py) for details.
+## Session configuration
+
+Trading sessions are defined in the `SESSIONS` dictionary in `main.py`. You can edit them directly or extend the project to load from `sessions.json`.
 
 ## Scheduling
 
-The script uses `apscheduler` to schedule the following tasks:
+This project uses `apscheduler` to:
 
-*   Daily session sync at 06:00 UTC.
-*   Session start notifications at the configured times.
+- Sync sessions daily (06:00 UTC)
+- Post session start notifications at configured times
+
+## License
+
+This project is licensed under the MIT License — see the `LICENSE` file for details.
+
+## Suggested commit messages
+
+Here are a few suggested commit message prefixes and examples you can use:
+
+- feat:  — Use for new features
+    - Example: `feat: add badges and author to README`
+- fix:  — Use for bug fixes
+    - Example: `fix: correct environment variable parsing in README example`
+- docs: — Documentation-only changes
+    - Example: `docs: update README with license and usage instructions`
+- chore: — Misc tasks (formatting, tooling)
+    - Example: `chore: add LICENSE (MIT) and update README`
+
+Recommended single-line commit message for this change:
+
+`docs: add badges, author (Mukhammad Imam Fahrudin) and MIT license`
+
+---
+
+If you'd like I can also add a CODE_OF_CONDUCT, CONTRIBUTING guide, or a GitHub Actions CI badge next — tell me which you'd prefer.
